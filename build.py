@@ -20,7 +20,7 @@ import shutil
 SITE = "https://music.staal.io"
 ARTIST = "Boris Staal"
 BIO = (
-    "Glitchy breaks, electro and Melbourne bounce from Mexico City. Home of Vsratosphere: "
+    "Glitchy breaks, electro and Melbourne bounce. Home of Vsratosphere: "
     "random stuff put to rhythm and glitch that talks back and won\u2019t behave. "
     "Lorem ipsum dolor sit amet. You can press play now. \U0001F9A6"
 )
@@ -143,11 +143,13 @@ h1 {{ font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 .75rem; l
 p {{ margin: 0 auto 2rem; max-width: 30rem; color: #a8a8a8; }}
 .hero {{ margin-bottom: 2rem; }}
 .hero p {{ margin-bottom: 0; }}
+.hero .location {{ margin: 0 auto 1rem; color: #f5b300; font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }}
 @media (min-width: 700px) {{
   .hero {{ display: flex; align-items: center; justify-content: center; gap: 2.5rem;
           max-width: 44rem; margin: 0 auto 2.5rem; text-align: left; }}
   .hero img.avatar {{ width: 19rem; margin: 0; flex: none; }}
   .hero p {{ margin: 0; max-width: none; }}
+  .hero .location {{ margin-bottom: 1rem; }}
 }}
 ul {{ list-style: none; margin: 0 auto; padding: 0; max-width: 26rem;
      display: grid; grid-template-columns: 1fr; gap: .75rem; }}
@@ -172,6 +174,7 @@ a:focus-visible {{ outline: 2px solid #f5b300; outline-offset: 3px; }}
 <img class="avatar" src="/avatar.jpg" alt="{artist}" width="128" height="128">
 <div class="intro">
 <h1>{artist}</h1>
+<p class="location">Mexico City</p>
 <p>{bio}</p>
 </div>
 </div>
