@@ -125,11 +125,11 @@ LINKS_PAGE = """<!doctype html>
 <meta property="og:title" content="{artist}">
 <meta property="og:description" content="{bio}">
 <meta property="og:url" content="{site}/">
-<meta property="og:image" content="{site}/social-card.png">
+<meta property="og:image" content="{site}/social-card-album.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{site}/social-card.png">
+<meta name="twitter:image" content="{site}/social-card-album.png">
 <link rel="icon" href="/avatar.jpg">
 <style>
 * {{ box-sizing: border-box; }}
