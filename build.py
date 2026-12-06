@@ -129,7 +129,7 @@ LINKS_PAGE = """<!doctype html>
 <link rel="icon" href="/avatar.jpg">
 <style>
 * {{ box-sizing: border-box; }}
-body {{ margin: 0; background: #0e0e0e; color: #e6e6e6;
+body {{ margin: 0; background: radial-gradient(ellipse at 50% 10%, #292112 0, #0e0e0e 48%); color: #e6e6e6;
        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }}
 header {{ background: #000; }}
 .banner {{ position: relative; }}
@@ -138,15 +138,15 @@ header {{ background: #000; }}
              mask-image: linear-gradient(to right, #000 85%, transparent); }}
 .banner-dog {{ position: absolute; top: 0; right: 0; height: 100%; width: auto; }}
 main {{ max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; text-align: center; }}
-img.avatar {{ width: 11rem; height: 11rem; border-radius: 50%; display: block; margin: 0 auto 1.25rem; }}
-h1 {{ font-size: 1.6rem; margin: 0 0 .5rem; letter-spacing: .02em; }}
+img.avatar {{ width: min(16rem, 70vw); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 1.5rem; border: 3px solid #f5b300; box-shadow: 0 0 0 .5rem #f5b3001a, 0 1rem 3rem #0009; }}
+h1 {{ font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 .75rem; letter-spacing: -.03em; }}
 p {{ margin: 0 auto 2rem; max-width: 30rem; color: #a8a8a8; }}
 .hero {{ margin-bottom: 2rem; }}
 .hero p {{ margin-bottom: 0; }}
 @media (min-width: 700px) {{
   .hero {{ display: flex; align-items: center; justify-content: center; gap: 2.5rem;
           max-width: 44rem; margin: 0 auto 2.5rem; text-align: left; }}
-  .hero img.avatar {{ width: 14rem; height: 14rem; margin: 0; flex: none; }}
+  .hero img.avatar {{ width: 19rem; margin: 0; flex: none; }}
   .hero p {{ margin: 0; max-width: none; }}
 }}
 ul {{ list-style: none; margin: 0 auto; padding: 0; max-width: 26rem;
@@ -158,9 +158,11 @@ li {{ margin: 0; }}
   ul a svg {{ width: 24px; height: 24px; }}
 }}
 a {{ display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .85rem 1rem; border: 1px solid #333; border-radius: .6rem;
-     background: #171717; color: #e6e6e6; text-decoration: none; font-weight: 600; }}
+     background: linear-gradient(135deg, #27231c, #171717); color: #e6e6e6; text-decoration: none; font-weight: 600; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease; }}
 a svg {{ flex: none; }}
-a:hover, a:focus {{ border-color: #f5b300; color: #f5b300; outline: none; }}
+a:hover, a:focus-visible {{ border-color: #f5b300; color: #ffd05a; transform: translateY(-3px); box-shadow: 0 .5rem 1.5rem #0008; }}
+a:focus-visible {{ outline: 2px solid #f5b300; outline-offset: 3px; }}
+@media (prefers-reduced-motion: reduce) {{ a {{ transition: none; }} a:hover, a:focus-visible {{ transform: none; }} }}
 </style>
 </head>
 <body>
