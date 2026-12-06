@@ -125,7 +125,11 @@ LINKS_PAGE = """<!doctype html>
 <meta property="og:title" content="{artist}">
 <meta property="og:description" content="{bio}">
 <meta property="og:url" content="{site}/">
-<meta property="og:image" content="{site}/avatar.jpg">
+<meta property="og:image" content="{site}/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{site}/social-card.png">
 <link rel="icon" href="/avatar.jpg">
 <style>
 * {{ box-sizing: border-box; }}
@@ -144,6 +148,11 @@ p {{ margin: 0 auto 2rem; max-width: 30rem; color: #a8a8a8; }}
 .hero {{ margin-bottom: 2rem; }}
 .hero p {{ margin-bottom: 0; }}
 .hero .location {{ margin: 0 auto 1rem; color: #f5b300; font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }}
+.featured {{ max-width: 40rem; margin: 0 auto 2.5rem; }}
+.featured a {{ background: #f5b300; color: #16120a; border-color: #f5b300; padding: 1.1rem; }}
+.featured a:hover, .featured a:focus-visible {{ background: #ffd05a; color: #16120a; }}
+.link-group {{ margin: 0 auto 2rem; }}
+.link-group h2 {{ max-width: 40rem; margin: 0 auto .8rem; text-align: left; color: #aaa; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }}
 @media (min-width: 700px) {{
   .hero {{ display: flex; align-items: center; justify-content: center; gap: 2.5rem;
           max-width: 44rem; margin: 0 auto 2.5rem; text-align: left; }}
@@ -171,16 +180,20 @@ a:focus-visible {{ outline: 2px solid #f5b300; outline-offset: 3px; }}
 <header class="banner"><img class="banner-bg" src="/banner-bg.jpg" alt="Vsratosphere" width="1860" height="210"><img class="banner-dog" src="/banner-dog.png" alt="" width="282" height="280"></header>
 <main>
 <div class="hero">
-<img class="avatar" src="/avatar.jpg" alt="{artist}" width="128" height="128">
+<img class="avatar" src="/avatar-upscaled.jpg" alt="{artist}" width="1166" height="1166">
 <div class="intro">
 <h1>{artist}</h1>
 <p class="location">Mexico City</p>
 <p>{bio}</p>
 </div>
 </div>
-<ul>
-{items}
-</ul>
+<div class="featured"><a href="https://music.amazon.ca/albums/B0HPV3XMSQ">▶ &nbsp; Listen to Vsratosphere vol. 1</a></div>
+<section class="link-group" aria-labelledby="listen-heading"><h2 id="listen-heading">Listen</h2><ul>
+{listen_items}
+</ul></section>
+<section class="link-group" aria-labelledby="follow-heading"><h2 id="follow-heading">Follow</h2><ul>
+{follow_items}
+</ul></section>
 </main>
 </body>
 </html>
@@ -198,16 +211,18 @@ def icon(path):
 
 
 def links_page(links):
-    items = "\n".join(
-        f'<li><a href="/{path}">{icon(path)}<span>{html.escape(label)}</span></a></li>'
-        for path, label, _ in links
-    )
+    def items(social):
+        return "\n".join(
+            f'<li><a href="/{path}">{icon(path)}<span>{html.escape(label)}</span></a></li>'
+            for path, label, _ in links if (path in {"instagram", "facebook"}) == social
+        )
     return LINKS_PAGE.format(
         marker=MARKER,
         artist=html.escape(ARTIST),
         bio=html.escape(BIO, quote=True),
         site=SITE,
-        items=items,
+        listen_items=items(False),
+        follow_items=items(True),
     )
 
 
