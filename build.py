@@ -148,9 +148,13 @@ p {{ margin: 0 auto 2rem; max-width: 30rem; color: #a8a8a8; }}
 .hero {{ margin-bottom: 2rem; }}
 .hero p {{ margin-bottom: 0; }}
 .hero .location {{ margin: 0 auto 1rem; color: #f5b300; font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }}
-.featured {{ max-width: 40rem; margin: 0 auto 2.5rem; }}
-.featured a {{ background: #f5b300; color: #16120a; border-color: #f5b300; padding: 1.1rem; }}
+.featured {{ max-width: 40rem; margin: 0 auto 2.5rem; display: flex; align-items: center; gap: 1.5rem; padding: 1rem; text-align: left; border: 1px solid #3b3528; border-radius: .8rem; background: #171717; }}
+.featured img {{ width: 10rem; max-width: 40%; height: auto; border-radius: .4rem; }}
+.featured-copy {{ flex: 1; min-width: 0; }}
+.featured h2 {{ font-size: 1.35rem; line-height: 1.2; margin: 0 0 1rem; }}
+.featured a {{ background: #f5b300; color: #16120a; border-color: #f5b300; padding: .8rem; }}
 .featured a:hover, .featured a:focus-visible {{ background: #ffd05a; color: #16120a; }}
+@media (max-width: 420px) {{ .featured {{ flex-direction: column; text-align: center; }} .featured img {{ width: 100%; max-width: 15rem; }} .featured-copy {{ width: 100%; }} }}
 .link-group {{ margin: 0 auto 2rem; }}
 .link-group h2 {{ max-width: 40rem; margin: 0 auto .8rem; text-align: left; color: #aaa; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }}
 @media (min-width: 700px) {{
@@ -187,7 +191,7 @@ a:focus-visible {{ outline: 2px solid #f5b300; outline-offset: 3px; }}
 <p>{bio}</p>
 </div>
 </div>
-<div class="featured"><a href="https://music.amazon.ca/albums/B0HPV3XMSQ">▶ &nbsp; Listen to Vsratosphere vol. 1</a></div>
+<section class="featured" aria-labelledby="album-title"><img src="/album-artwork.jpg" alt="Vsratosphere vol. 1 album artwork" width="500" height="500"><div class="featured-copy"><h2 id="album-title">Vsratosphere vol. 1</h2><a href="https://soundcloud.com/boris-staal-official/sets/vsratosphere-vol1">▶ &nbsp; Listen on SoundCloud</a></div></section>
 <section class="link-group" aria-labelledby="listen-heading"><h2 id="listen-heading">Listen</h2><ul>
 {listen_items}
 </ul></section>
