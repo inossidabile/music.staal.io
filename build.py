@@ -20,7 +20,7 @@ import shutil
 SITE = "https://music.staal.io"
 ARTIST = "Boris Staal"
 BIO = (
-    "Glitchy breaks, electro and Melbourne bounce from CDMX. Home of Vsratosphere: "
+    "Glitchy breaks, electro and Melbourne bounce from Mexico City. Home of Vsratosphere: "
     "random stuff put to rhythm and glitch that talks back and won\u2019t behave. "
     "Lorem ipsum dolor sit amet. You can press play now. \U0001F9A6"
 )
