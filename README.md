@@ -14,6 +14,7 @@ Short links to Boris Staal's music profiles, served by GitHub Pages.
 | `music.staal.io/deezer` | Deezer |
 | `music.staal.io/tidal` | Tidal |
 | `music.staal.io/instagram` | Instagram |
+| `music.staal.io/tiktok` | TikTok |
 | `music.staal.io/facebook` | Facebook |
 
 ## Changing a link
